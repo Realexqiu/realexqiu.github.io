@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alex Qiu — Robotics</title>
+<meta name="description" content="Robotics researcher working on dexterous manipulation, tactile sensing, and robot learning.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="home" href="index.html">Alex Qiu</a>
+    <nav>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#publications">Publications</a>
+      <a href="index.html#about">About</a>
+      <a href="cv.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<div class="hero">
+  <h1>Alex Qiu</h1>
+  <p class="tagline">Robotics researcher working on dexterous manipulation, tactile sensing, and robot learning.</p>
+  <div class="bio"><p>I build robots that handle delicate things. My research spans visuo-tactile
+imitation learning, 3D Gaussian Splatting for inspection, and the mechanical
+design of soft grippers for agricultural harvesting.</p><p>I recently finished my M.S. in Mechanical Engineering at Stanford, where I
+worked in the <a href="https://arm.stanford.edu/">ARMLab</a> with Prof. Monroe
+Kennedy III. Before that I was at Georgia Tech, designing fruit-harvesting
+grippers at GTRI.</p></div>
+  <div class="linkrow">
+    <a class="primary" href="cv.pdf">Curriculum Vitae (PDF)</a>
+    <a href="mailto:aqiu218@gmail.com">Email</a>
+    <a href="https://scholar.google.com/citations?user=Ijl_FzoAAAAJ&hl=en">Google Scholar</a><a href="https://www.linkedin.com/in/alexqiu34/">LinkedIn</a><a href="https://github.com/Realexqiu">GitHub</a>
+  </div>
+</div>
+
+<section id="work">
+  <h2>Selected work</h2>
+  <div class="cards"><a class="card" href="projects/dexfruit.html">
+  <div class="thumb"><img src="assets/img/dexfruit-1.jpg" alt="" loading="lazy"></div>
+  <div class="body">
+    <h3>DexFruit: Dexterous Manipulation and Gaussian Splatting Inspection of Fruit</h3>
+    <div class="meta">Stanford ARMLab &middot; Fall 2024 – Summer 2025</div>
+    <p>A visuo-tactile diffusion policy for handling soft fruit, paired with FruitSplat &mdash; a 3D Gaussian Splatting method that quantifies bruising.</p>
+    <div class="tags"><span class="tag">Imitation learning</span><span class="tag">Tactile sensing</span><span class="tag">3D Gaussian Splatting</span></div>
+  </div>
+</a><a class="card" href="projects/tactile-umi.html">
+  <div class="thumb ph"><span>Stanford ARMLab</span></div>
+  <div class="body">
+    <h3>Tactile UMI: In-the-Wild Demonstration Collection with Dense Tactile Fields</h3>
+    <div class="meta">Stanford ARMLab &middot; 2025 – 2026</div>
+    <p>A custom UMI-style handheld rig with DenseTact optical tactile sensors, and imitation policies conditioned on calibrated per-pixel force fields.</p>
+    <div class="tags"><span class="tag">Tactile sensing</span><span class="tag">Imitation learning</span><span class="tag">Data collection</span></div>
+  </div>
+</a><a class="card" href="projects/proception.html">
+  <div class="thumb ph"><span>Proception AI</span></div>
+  <div class="body">
+    <h3>Imitation Learning for Humanoid Hands</h3>
+    <div class="meta">Proception AI &middot; Mar – Jun 2026</div>
+    <p>End-to-end imitation learning pipelines for upper-body humanoids and high-DOF dexterous hands, with tactile sensing for real-world manipulation.</p>
+    <div class="tags"><span class="tag">Humanoids</span><span class="tag">Imitation learning</span><span class="tag">VR teleoperation</span></div>
+  </div>
+</a><a class="card" href="projects/robot-learning-intern.html">
+  <div class="thumb ph"><span>Stealth robotics AI startup</span></div>
+  <div class="body">
+    <h3>Bimanual Manipulation Data Quality and Policy Evaluation</h3>
+    <div class="meta">Stealth robotics AI startup &middot; Summer 2025</div>
+    <p>Designed 50+ long-horizon bimanual tasks, trained Pi0 / diffusion policy / ACT models on them, and built the calibration tooling that kept setups aligned across offices.</p>
+    <div class="tags"><span class="tag">VLA models</span><span class="tag">Diffusion policy</span><span class="tag">ACT</span></div>
+  </div>
+</a><a class="card" href="projects/compliant-gripper.html">
+  <div class="thumb"><img src="assets/img/compliant-gripper-1.jpg" alt="" loading="lazy"></div>
+  <div class="body">
+    <h3>Compliant Robotic Gripper with Integrated Ripeness Sensing</h3>
+    <div class="meta">Georgia Tech Research Institute &middot; Fall 2022 – 2023</div>
+    <p>A servo-driven four-bar compliant gripper for blackberry harvesting, gated by a near-IR ripeness sensor and guided by image-based visual servoing.</p>
+    <div class="tags"><span class="tag">Mechanical design</span><span class="tag">Compliant mechanisms</span><span class="tag">Visual servoing</span></div>
+  </div>
+</a><a class="card" href="projects/tendon-gripper.html">
+  <div class="thumb"><img src="assets/img/tendon-gripper-1.jpg" alt="" loading="lazy"></div>
+  <div class="body">
+    <h3>Tendon-Driven Soft Robotic Gripper for Automated Blackberry Harvesting</h3>
+    <div class="meta">Georgia Tech Research Institute &middot; Summer 2022</div>
+    <p>Urethane-rubber fingers actuated by tendons, with integrated ripeness sensing. 88% detachment success rate in Georgia field tests.</p>
+    <div class="tags"><span class="tag">Soft robotics</span><span class="tag">Injection molding</span><span class="tag">CAD</span></div>
+  </div>
+</a></div>
+</section>
+
+<section id="more">
+  <h2>More projects</h2>
+  <div class="rows"><a class="row" href="projects/pollination.html">
+  <span><span class="t">Robotic Pollination for Indoor Farming via Autonomous Microscopic Inspection</span><br><span class="d">A flower pose estimation pipeline &mdash; YOLO segmentation, RAFT optical flow for depth, ICP for pose &mdash; for an autonomous indoor strawberry pollinator.</span></span>
+  <span class="y">Spring 2024</span>
+</a><a class="row" href="projects/battery-sorting.html">
+  <span><span class="t">Automated Battery Sorting and Disposal Machine</span><br><span class="d">Undergraduate capstone: a consumer-facing machine that sorts alkaline from lithium-ion batteries and wax-dips the lithium cells to prevent recycling fires.</span></span>
+  <span class="y">Spring 2024</span>
+</a><a class="row" href="projects/nir-sensor.html">
+  <span><span class="t">Near-Infrared Reflectance Blackberry Ripeness Sensor</span><br><span class="d">A non-destructive ripeness sensor built around 870&nbsp;nm reflectance, because near-ripe and ripe blackberries look identical to a camera.</span></span>
+  <span class="y">Spring 2022</span>
+</a><a class="row" href="projects/me2110.html">
+  <span><span class="t">Competition Robot (ME 2110)</span><br><span class="d">A pneumatic-launch, solenoid-release competition machine that scored maximum points on the field with no outside interference.</span></span>
+  <span class="y">Spring 2022</span>
+</a><a class="row" href="projects/peach-pruning.html">
+  <span><span class="t">Peach Tree Pruning Self-Alignment Mechanism</span><br><span class="d">A 2-DOF end effector that aligns itself to a target branch using feedback from seven touch sensors, for an automated pruning system.</span></span>
+  <span class="y">Fall 2021</span>
+</a></div>
+</section>
+
+<section id="publications">
+  <h2>Publications</h2>
+  <div class="pub">
+  <h3>DexFruit: Dexterous Manipulation and Gaussian Splatting Inspection of Fruit</h3>
+  <p class="authors">Aiden Swann*, <strong>Alex Qiu*</strong>, Matthew Strong, Angelina Zhang, Samuel Morstein, Kai Rayle, Monroe Kennedy III <span class="venue">(* equal contribution)</span></p>
+  <div class="venue">IEEE Robotics and Automation Letters (RA-L), 2025</div>
+  <div class="plinks"><a href="https://arxiv.org/pdf/2508.07118">Paper</a> <a href="https://dex-fruit.github.io/">Project site</a></div>
+</div><div class="pub">
+  <h3>Towards Closing the Loop in Robotic Pollination for Indoor Farming via Autonomous Microscopic Inspection</h3>
+  <p class="authors">Chuizheng Kong, <strong>Alex Qiu</strong>, Idris Wibowo, Marvin Ren, Aishik Dhori, Kai-Shu Ling, Ai-Ping Hu, Shreyas Kousik</p>
+  <div class="venue">IEEE International Conference on Robotics and Automation (ICRA), 2025</div>
+  <div class="plinks"><a href="https://ieeexplore.ieee.org/document/11127933">Paper</a></div>
+</div><div class="pub">
+  <h3>Compliant Robotic Gripper with Integrated Ripeness Sensing for Blackberry Harvesting</h3>
+  <p class="authors">Arvyn De, Divyam Kumar, Ian Kwuan, <strong>Alex Qiu</strong>, Ai-Ping Hu</p>
+  <div class="venue">IEEE International Conference on Robotics and Automation (ICRA), 2024</div>
+  <div class="plinks"><a href="https://ieeexplore.ieee.org/document/10610991">Paper</a></div>
+</div><div class="pub">
+  <h3>Tendon-Driven Soft Robotic Gripper with Integrated Ripeness Sensing for Blackberry Harvesting</h3>
+  <p class="authors"><strong>Alex Qiu</strong>, Claire Young, Anthony L. Gunderman, Milad Azizkhani, Yue Chen, Ai-Ping Hu</p>
+  <div class="venue">IEEE International Conference on Robotics and Automation (ICRA), 2023</div>
+  <div class="plinks"><a href="https://ieeexplore.ieee.org/document/10160893">Paper</a></div>
+</div>
+</section>
+
+<section id="about">
+  <h2>Education</h2>
+  <div class="entry">
+  <span class="left"><strong>Stanford University</strong><br><span class="sub">M.S., Mechanical Engineering</span></span>
+  <span class="right">2024 – 2026<br>Stanford, CA</span>
+</div><div class="entry">
+  <span class="left"><strong>Georgia Institute of Technology</strong><br><span class="sub">B.S., Mechanical Engineering &middot; minor in Computing and Intelligence &middot; GPA 3.95/4.0</span></span>
+  <span class="right">2020 – 2024<br>Atlanta, GA</span>
+</div>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  <div class="entry">
+  <span class="left"><strong>Robot Software Intern</strong><br><span class="sub">Proception AI</span></span>
+  <span class="right">Mar – Jun 2026<br>Palo Alto, CA</span>
+</div><div class="entry">
+  <span class="left"><strong>Robotics MS Researcher</strong><br><span class="sub">Stanford ARMLab</span></span>
+  <span class="right">Sep 2024 – Jun 2026<br>Stanford, CA</span>
+</div><div class="entry">
+  <span class="left"><strong>Robot Learning Intern</strong><br><span class="sub">Stealth robotics AI startup</span></span>
+  <span class="right">Jun – Sep 2025<br>Santa Clara, CA</span>
+</div><div class="entry">
+  <span class="left"><strong>Course Assistant, ME 314 Robotic Dexterity</strong><br><span class="sub">Stanford University</span></span>
+  <span class="right">Apr – Jun 2025<br>Stanford, CA</span>
+</div><div class="entry">
+  <span class="left"><strong>Robotics Perception Research Intern</strong><br><span class="sub">Georgia Tech Research Institute</span></span>
+  <span class="right">Feb – May 2024<br>Atlanta, GA</span>
+</div><div class="entry">
+  <span class="left"><strong>Undergraduate Researcher</strong><br><span class="sub">Georgia Tech Research Institute</span></span>
+  <span class="right">Jan 2022 – 2024<br>Atlanta, GA</span>
+</div>
+</section>
+
+<section class="skills">
+  <h2>Skills</h2>
+  <dl><div class="srow"><dt>Robot learning</dt><dd>Imitation learning, diffusion policy, ACT, vision-language-action models, PyTorch, multimodal learning, 3D Gaussian Splatting</dd></div><div class="srow"><dt>Robotics software</dt><dd>ROS2, MoveIt2, Gazebo, robot control, teleoperation, calibration, data-collection pipelines</dd></div><div class="srow"><dt>Hardware</dt><dd>Dexterous manipulation, tactile sensing, SolidWorks, Onshape, Fusion 360, FEA, electromechanical prototyping</dd></div><div class="srow"><dt>Fabrication</dt><dd>FDM and SLA 3D printing, rapid prototyping, machine shop, Python, MATLAB</dd></div></dl>
+</section>
+
+<section>
+  <h2>Awards</h2>
+  <div class="entry">
+  <span class="left"><strong>Richard K. Whitehead Jr. Memorial Award</strong><br><span class="sub">Woodruff School of Mechanical Engineering, Georgia Tech &mdash; for outstanding senior mechanical engineers.</span></span>
+  <span class="right">2024</span>
+</div><div class="entry">
+  <span class="left"><strong>2nd place, Create-X Capstone</strong><br><span class="sub">Honorable mention at the Georgia Tech Capstone Expo.</span></span>
+  <span class="right">2024</span>
+</div><div class="entry">
+  <span class="left"><strong>Dean&rsquo;s List</strong><br><span class="sub">All semesters.</span></span>
+  <span class="right">2020 – 2024</span>
+</div>
+</section>
+
+</main>
+<footer class="site-foot wrap">
+  <span>&copy; 2026 Alex Qiu</span>
+  <span><a href="mailto:aqiu218@gmail.com">aqiu218@gmail.com</a></span>
+</footer>
+</body>
+</html>

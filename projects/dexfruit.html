@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DexFruit: Dexterous Manipulation and Gaussian Splatting Inspection of Fruit — Alex Qiu</title>
+<meta name="description" content="A visuo-tactile diffusion policy for handling soft fruit, paired with FruitSplat &amp;mdash; a 3D Gaussian Splatting method that quantifies bruising.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="home" href="../index.html">Alex Qiu</a>
+    <nav>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#about">About</a>
+      <a href="../cv.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<a class="back" href="../index.html">&larr; All work</a>
+<div class="proj-head">
+  <h1>DexFruit: Dexterous Manipulation and Gaussian Splatting Inspection of Fruit</h1>
+  <p class="meta">Stanford ARMLab &middot; Fall 2024 – Summer 2025</p>
+  <div class="tags"><span class="tag">Imitation learning</span><span class="tag">Tactile sensing</span><span class="tag">3D Gaussian Splatting</span><span class="tag">RA-L 2025</span></div>
+  <div class="linkrow"><a href="https://dex-fruit.github.io/">Project site</a><a href="https://arxiv.org/pdf/2508.07118">Paper (arXiv)</a></div>
+</div>
+<figure>
+  <img src="../assets/img/dexfruit-1.jpg" alt="Fruit manipulation with tactile feedback, and bruise detection rendered in 3D Gaussian Splatting." loading="lazy">
+  <figcaption>Fruit manipulation with tactile feedback, and bruise detection rendered in 3D Gaussian Splatting.</figcaption>
+</figure>
+<div class="proj-body">
+<h2>Goal</h2>
+<p>Build a framework for autonomously handling soft fruit and then inspecting the damage that handling causes &mdash; closing the loop between how a robot grasps and what that grasp costs in produce quality.</p>
+<h2>FruitSplat</h2>
+<p>A custom <a href="https://docs.nerf.studio/">nerfstudio</a> splatfacto extension that bakes
+strawberry and bruise detection directly into the splatting pipeline.</p>
+<ul>
+<li>Added strawberry and bruise scalar probabilities (0&ndash;1) to the learned Gaussian parameters.</li>
+<li>Curated a custom dataset of 1000+ images of bruised strawberries.</li>
+<li>Used Grounded SAM2 for strawberry mask annotation.</li>
+<li>Trained a YOLOv12 bruise segmentation model to generate pseudo-ground-truth bruise masks.</li>
+<li>Supervised MSE loss on the strawberry and bruise parameters, added to the main 3DGS loss.</li>
+</ul>
+<h2>Diffusion policy</h2>
+<p>A diffusion policy with visuo-tactile feedback for careful manipulation.</p>
+<ul>
+<li>Policy inputs: proprioception, wrist-camera RGB, and tactile feedback.</li>
+<li>Tactile signal derived from gel image difference.</li>
+<li>The policy learns to swap between tactile and visual feedback depending on phase.</li>
+</ul>
+<h2>Hardware</h2>
+<ul><li>DenseTact optical tactile sensors mounted on a parallel-jaw gripper.</li><li>xArm 7 with a wrist camera.</li></ul>
+<h2>My contribution</h2>
+<ul><li>Created FruitSplat end to end &mdash; YOLO training, data collection, method implementation.</li><li>Collected robot teleoperation demonstrations.</li><li>Trained and evaluated diffusion policies on real-robot pick-and-place rollouts.</li></ul>
+
+</div>
+
+</main>
+<footer class="site-foot wrap">
+  <span>&copy; 2026 Alex Qiu</span>
+  <span><a href="mailto:aqiu218@gmail.com">aqiu218@gmail.com</a></span>
+</footer>
+</body>
+</html>

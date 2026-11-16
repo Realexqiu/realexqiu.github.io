@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Near-Infrared Reflectance Blackberry Ripeness Sensor — Alex Qiu</title>
+<meta name="description" content="A non-destructive ripeness sensor built around 870&amp;nbsp;nm reflectance, because near-ripe and ripe blackberries look identical to a camera.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="home" href="../index.html">Alex Qiu</a>
+    <nav>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#about">About</a>
+      <a href="../cv.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<a class="back" href="../index.html">&larr; All work</a>
+<div class="proj-head">
+  <h1>Near-Infrared Reflectance Blackberry Ripeness Sensor</h1>
+  <p class="meta">Georgia Tech Research Institute &middot; Spring 2022</p>
+  <div class="tags"><span class="tag">Sensor design</span><span class="tag">Optics</span><span class="tag">Arduino</span><span class="tag">Solo project</span></div>
+  
+</div>
+<figure>
+  <img src="../assets/img/nir-sensor-1.jpg" alt="CAD design of the ripeness sensor." loading="lazy">
+  <figcaption>CAD design of the ripeness sensor.</figcaption>
+</figure><figure>
+  <img src="../assets/img/nir-sensor-2.jpg" alt="Fabricated ripeness sensor." loading="lazy">
+  <figcaption>Fabricated ripeness sensor.</figcaption>
+</figure>
+<div class="proj-body">
+<h2>Objective</h2>
+<p>Develop non-destructive ripeness sensing for blackberries, to be built into an autonomous harvesting system. This matters because traditional computer vision on color alone is not enough &mdash; near-ripe blackberries look almost identical to fully ripe ones.</p>
+<h2>Technical details</h2>
+<p>The sensor exploits near-infrared reflectance: at certain wavelengths, blackberries reflect differently depending on ripeness. I characterized wavelengths and incident angles, settling on <strong>870&nbsp;nm</strong> at a <strong>35&deg;</strong> incident angle. Seven 870&nbsp;nm LEDs illuminate the fruit and a single 850&nbsp;nm photodiode reads reflectance. Housing designed in SolidWorks and 3D printed in PLA; Arduino control with a voltage divider for signal amplification.</p>
+<h2>Results</h2>
+<p>The sensor reliably separates fully ripe from unripe fruit &mdash; average reflectance of 16.78 versus 21.70 in field testing. Next steps would be stronger illumination and higher sensitivity to resolve near-ripe from fully ripe.</p>
+<h2>My contribution</h2>
+<p>Sole contributor.</p>
+
+</div>
+
+</main>
+<footer class="site-foot wrap">
+  <span>&copy; 2026 Alex Qiu</span>
+  <span><a href="mailto:aqiu218@gmail.com">aqiu218@gmail.com</a></span>
+</footer>
+</body>
+</html>

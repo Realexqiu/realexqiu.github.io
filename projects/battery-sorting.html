@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Automated Battery Sorting and Disposal Machine — Alex Qiu</title>
+<meta name="description" content="Undergraduate capstone: a consumer-facing machine that sorts alkaline from lithium-ion batteries and wax-dips the lithium cells to prevent recycling fires.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="home" href="../index.html">Alex Qiu</a>
+    <nav>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#about">About</a>
+      <a href="../cv.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<a class="back" href="../index.html">&larr; All work</a>
+<div class="proj-head">
+  <h1>Automated Battery Sorting and Disposal Machine</h1>
+  <p class="meta">Georgia Tech &middot; Capstone &middot; Spring 2024</p>
+  <div class="tags"><span class="tag">Mechanical design</span><span class="tag">Raspberry Pi</span><span class="tag">Classification</span><span class="tag">2nd place</span></div>
+  
+</div>
+<figure>
+  <img src="../assets/img/battery-sorting-3.jpg" alt="The assembled sorting machine." loading="lazy">
+  <figcaption>The assembled sorting machine.</figcaption>
+</figure><figure>
+  <img src="../assets/img/battery-sorting-1.jpg" alt="CAD of the sorting mechanism." loading="lazy">
+  <figcaption>CAD of the sorting mechanism.</figcaption>
+</figure><figure>
+  <img src="../assets/img/battery-sorting-2.jpg" alt="Internal servo-driven rack pusher." loading="lazy">
+  <figcaption>Internal servo-driven rack pusher.</figcaption>
+</figure>
+<div class="proj-body">
+<h2>Motivation</h2>
+<p>Improper disposal of consumer batteries causes fires at recycling centers. The goal was to sort alkaline from lithium-ion batteries automatically, and make the lithium cells safe to transport.</p>
+<h2>Mechanical</h2>
+<p>Cylindrical batteries are mechanically separated from coin cells. Alkaline and lithium-ion cylindrical cells go to different chambers via a servo-driven gear-rack pusher. Lithium-ion cells are dipped in a wax tank by a servo-driven dipping system before dropping into waxed storage. Three servos total, mostly 3D-printed PLA parts with acrylic plating for structure.</p>
+<h2>Control</h2>
+<p>A Raspberry Pi drives all three servos. A Pi camera feeds a classification model that identifies each cylindrical battery as alkaline or lithium-ion. A touchscreen panel handles consumer interaction and shows what has been recycled.</p>
+<h2>Results</h2>
+<p>2nd place in the Create-X capstone class; honorable mention at the 2024 Georgia Tech Capstone Expo.</p>
+<h2>My contribution</h2>
+<p>Team of 7. I contributed significantly to the mechanical design and fabrication of the system.</p>
+
+</div>
+
+</main>
+<footer class="site-foot wrap">
+  <span>&copy; 2026 Alex Qiu</span>
+  <span><a href="mailto:aqiu218@gmail.com">aqiu218@gmail.com</a></span>
+</footer>
+</body>
+</html>

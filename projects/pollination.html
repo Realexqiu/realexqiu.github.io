@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Robotic Pollination for Indoor Farming via Autonomous Microscopic Inspection — Alex Qiu</title>
+<meta name="description" content="A flower pose estimation pipeline &amp;mdash; YOLO segmentation, RAFT optical flow for depth, ICP for pose &amp;mdash; for an autonomous indoor strawberry pollinator.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="home" href="../index.html">Alex Qiu</a>
+    <nav>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#about">About</a>
+      <a href="../cv.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<a class="back" href="../index.html">&larr; All work</a>
+<div class="proj-head">
+  <h1>Robotic Pollination for Indoor Farming via Autonomous Microscopic Inspection</h1>
+  <p class="meta">Georgia Tech Research Institute &middot; Spring 2024</p>
+  <div class="tags"><span class="tag">Perception</span><span class="tag">YOLO</span><span class="tag">RAFT</span><span class="tag">Pose estimation</span><span class="tag">ICRA 2025</span></div>
+  <div class="linkrow"><a href="https://ieeexplore.ieee.org/document/11127933">Paper</a></div>
+</div>
+<figure>
+  <img src="../assets/img/pollination-1.jpg" alt="Robotic pollination system." loading="lazy">
+  <figcaption>Robotic pollination system.</figcaption>
+</figure><figure>
+  <img src="../assets/img/pollination-2.jpg" alt="Flower pose estimation pipeline." loading="lazy">
+  <figcaption>Flower pose estimation pipeline.</figcaption>
+</figure>
+<div class="proj-body">
+<h2>Objective</h2>
+<p>Create an autonomous robotic pollinator for indoor strawberry flowers, with microscopic inspection to verify that pollination actually worked.</p>
+<h2>My contribution</h2>
+<ul>
+<li>Trained a custom YOLO detection model for strawberry flowers.</li>
+<li>Created the flower pose estimation pipeline:
+  <ol>
+  <li>Detect the flower and segment it from the scene with the YOLO model.</li>
+  <li>Use optical flow (RAFT) to recover depth and reconstruct a 3D point cloud of the flower surface.</li>
+  <li>Use ICP to align a template flower pose to the target point cloud, giving pose relative
+  to the camera frame.</li>
+  </ol>
+</li>
+</ul>
+
+</div>
+
+</main>
+<footer class="site-foot wrap">
+  <span>&copy; 2026 Alex Qiu</span>
+  <span><a href="mailto:aqiu218@gmail.com">aqiu218@gmail.com</a></span>
+</footer>
+</body>
+</html>

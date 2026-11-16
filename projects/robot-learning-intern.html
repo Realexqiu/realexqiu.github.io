@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bimanual Manipulation Data Quality and Policy Evaluation — Alex Qiu</title>
+<meta name="description" content="Designed 50+ long-horizon bimanual tasks, trained Pi0 / diffusion policy / ACT models on them, and built the calibration tooling that kept setups aligned across offices.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="home" href="../index.html">Alex Qiu</a>
+    <nav>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#about">About</a>
+      <a href="../cv.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<a class="back" href="../index.html">&larr; All work</a>
+<div class="proj-head">
+  <h1>Bimanual Manipulation Data Quality and Policy Evaluation</h1>
+  <p class="meta">Stealth robotics AI startup &middot; Summer 2025</p>
+  <div class="tags"><span class="tag">VLA models</span><span class="tag">Diffusion policy</span><span class="tag">ACT</span><span class="tag">Calibration</span><span class="tag">ROS2</span></div>
+  
+</div>
+
+<div class="proj-body">
+<h2>Bimanual tabletop data quality</h2>
+<ul>
+<li>Designed 50+ real-world long-horizon bimanual tabletop tasks spanning a range of objects
+and skill modalities.</li>
+<li>Implemented a wrapper for training diffusion policy and ACT inside the company's training framework.</li>
+<li>Integrated new robot arm setups into the policy training framework.</li>
+<li>Trained and evaluated Pi0 generalist, diffusion policy, and ACT models on long-horizon
+tabletop tasks &mdash; using both on-site data and data from a similar setup in Vietnam, to
+verify data quality across collection sites.</li>
+<li>Analyzed operator teleoperation behavior and wrote up best practices for policy
+performance and generalization.</li>
+</ul>
+<h2>Inspire Hand + PiPER arm (DexUMI)</h2>
+<ul>
+<li>Collected teleoperation data with DexUMI hardware using a GELLO-style design for an
+Inspire hand on a PiPER arm &mdash; 13 DOF, tabletop tasks.</li>
+<li>Trained diffusion and ACT policies on that data and validated them on the real robot.</li>
+</ul>
+<h2>Bimanual calibration pipeline</h2>
+<ul>
+<li>Built an automated calibration pipeline for bimanual tabletop alignment across office locations.</li>
+<li>Integrated a ROS-driven Kalibr AprilTag tool with custom Python visualization for
+multi-camera bimanual calibration.</li>
+<li>Packaged it in a Docker container so it runs anywhere.</li>
+</ul>
+<h2>Unitree G1 LiDAR setup</h2>
+<ul><li>Built a ROS2 &rarr; WebSocket bridge streaming Unitree G1 humanoid position and velocity via FAST-LIO2 for policy deployment.</li></ul>
+
+</div>
+
+</main>
+<footer class="site-foot wrap">
+  <span>&copy; 2026 Alex Qiu</span>
+  <span><a href="mailto:aqiu218@gmail.com">aqiu218@gmail.com</a></span>
+</footer>
+</body>
+</html>

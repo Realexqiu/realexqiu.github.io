@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compliant Robotic Gripper with Integrated Ripeness Sensing — Alex Qiu</title>
+<meta name="description" content="A servo-driven four-bar compliant gripper for blackberry harvesting, gated by a near-IR ripeness sensor and guided by image-based visual servoing.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="home" href="../index.html">Alex Qiu</a>
+    <nav>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#about">About</a>
+      <a href="../cv.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<a class="back" href="../index.html">&larr; All work</a>
+<div class="proj-head">
+  <h1>Compliant Robotic Gripper with Integrated Ripeness Sensing</h1>
+  <p class="meta">Georgia Tech Research Institute &middot; Fall 2022 – 2023</p>
+  <div class="tags"><span class="tag">Mechanical design</span><span class="tag">Compliant mechanisms</span><span class="tag">Visual servoing</span><span class="tag">ICRA 2024</span></div>
+  <div class="linkrow"><a href="https://ieeexplore.ieee.org/document/10610991">Paper</a></div>
+</div>
+<figure>
+  <img src="../assets/img/compliant-gripper-1.jpg" alt="Fabricated compliant gripper undergoing lab testing." loading="lazy">
+  <figcaption>Fabricated compliant gripper undergoing lab testing.</figcaption>
+</figure>
+<div class="proj-body">
+<h2>Objective</h2>
+<p>Develop a compliant soft robotic gripper capable of harvesting blackberries without damaging them.</p>
+<h2>Gripper design</h2>
+<ul>
+<li>Servo-driven rack-and-pinion actuating a four-bar linkage, with two compliant fingers as
+the top links.</li>
+<li>Fingers feature 3D-printed TPE bristles that increase contact area and friction while
+limiting pressure points.</li>
+<li>Small form factor for navigating occlusions and closely packed berries (cluster picking).</li>
+</ul>
+<h2>Perception</h2>
+<ul>
+<li>Near-IR ripeness sensor gates harvest attempts by ripeness before the gripper actuates.</li>
+<li>Endoscopic camera for close-range imaging inside dense canopies.</li>
+<li>YOLO object detector on endoscopic frames to localize target berries.</li>
+</ul>
+<h2>Control and planning</h2>
+<ul>
+<li><strong>Image-based visual servoing:</strong> an image Jacobian iteratively centers and
+approaches the target with fine accuracy.</li>
+<li><strong>Stereo approach:</strong> two images with a known baseline triangulate 3D position
+for a faster, coarser approach.</li>
+<li>System I/O: Arduino Uno drives the servo over serial to a host laptop; UR5 arm controlled
+via Python over Ethernet to the UR control box.</li>
+</ul>
+<h2>Bench testing</h2>
+<ul>
+<li>Custom 3D-printed artificial stems glued to store-bought blackberries, on mountable
+&ldquo;tree&rdquo; fixtures for repeatable tests.</li>
+<li>Varied stem geometry to produce a range of retention forces, characterizing grip and tear
+thresholds across conditions.</li>
+<li>Iterated on linkage geometry, bristle density, and grasping method.</li>
+</ul>
+<h2>My contribution</h2>
+<p>I created the mechanical design of the gripper, the NIR sensor, and the testing setup. Lab mates carried out field testing over the summer to complete the work for publication.</p>
+
+</div>
+
+</main>
+<footer class="site-foot wrap">
+  <span>&copy; 2026 Alex Qiu</span>
+  <span><a href="mailto:aqiu218@gmail.com">aqiu218@gmail.com</a></span>
+</footer>
+</body>
+</html>
