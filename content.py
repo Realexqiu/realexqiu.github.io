@@ -147,24 +147,49 @@ strawberry and bruise detection directly into the splatting pipeline.</p>
 {
     "slug": "tactile-umi",
     "title": "Tactile UMI: In-the-Wild Demonstration Collection with Dense Tactile Fields",
-    "short": "A custom UMI-style handheld rig with DenseTact optical tactile sensors, and "
-             "imitation policies conditioned on calibrated per-pixel force fields.",
+    "short": "A custom UMI-style handheld rig with DenseTact optical tactile sensors, an "
+             "iPhone LiDAR/ARKit streaming app, and imitation policies conditioned on dense "
+             "tactile fields.",
     "period": "2025 – 2026",
     "org": "Stanford ARMLab",
-    "tags": ["Tactile sensing", "Imitation learning", "Data collection"],
+    "tags": ["Tactile sensing", "Imitation learning", "Data collection", "Hardware design"],
     "featured": True,
     "images": [],
-    "links": {},
+    "links": {"iPhone App (GitHub)": "https://github.com/Realexqiu/arm_umi"},
     "sections": [
         ("Goal", "<p>Most in-the-wild demonstration data is vision-only. This project asks what "
                  "changes when you can also record what the hand <em>feels</em> &mdash; and whether "
-                 "dense tactile fields make imitation policies more robust on contact-rich tasks.</p>"),
-        ("What I built", """
+                 "high-resolution dense tactile stress fields (as opposed to net-force sensors) "
+                 "make imitation policies more robust on contact-rich manipulation tasks.</p>"),
+        ("Hardware design (V1 &rarr; V1.5)", """
 <ul>
-<li>A custom <a href="https://umi-gripper.github.io/">UMI</a>-based data collection system
-integrating DenseTact optical tactile sensors, for collecting demonstrations outside the lab.</li>
-<li>Trained and evaluated imitation learning policies conditioned on calibrated dense tactile
-fields &mdash; raw gel images plus per-pixel displacement, normal force, and shear stress.</li>
+<li>Adapted the <a href="https://umi-gripper.github.io/">UMI</a>-FT handheld architecture to
+integrate <strong>DenseTact</strong> optical tactile sensors and <strong>xArm gripper kinematics</strong>
+instead of a parallel-jaw linkage.</li>
+<li>Iterated from V1 to V1.5 to solve tipping stability, bearing clamping friction, and
+embodiment-transfer reachability &mdash; lowering and angling the DenseTact finger mounts so
+grasp geometry transfers cleanly to the real xArm and only the tactile sensors appear in frame.</li>
+<li>Designed a custom 1&times; iPhone mount (required for ARKit compatibility) and aligned the
+CAD geometry so the xArm wrist camera view matches the handheld DT-UMI viewpoint.</li>
+<li>Tracked gripper width via OpenCV using printed <code>4&times;4_50</code> ArUco tags
+(~15.7&nbsp;mm with white borders) mounted on the fingers.</li>
+</ul>"""),
+        ("Software &amp; data collection pipeline", """
+<ul>
+<li>Built <a href="https://github.com/Realexqiu/arm_umi"><code>arm_umi</code></a>, a custom
+Xcode iPhone app streaming main RGB, LiDAR depth, ARKit pose, and synchronized timestamps
+directly to a Linux workstation for both data collection and inference, with locked constant
+focal length to prevent autofocus from disrupting ArUco tracking.</li>
+<li>Built a live <code>viser</code> visualization tool for real-time demonstration monitoring
+and exported a custom DT-UMI URDF from Onshape STL assemblies.</li>
+</ul>"""),
+        ("Tasks &amp; tactile policy learning", """
+<ul>
+<li>Targeted tactile-rich manipulation benchmarks: opening push-and-twist medicine bottles,
+shape sorting, Lego stacking, whiteboard erasing, and USB insertion.</li>
+<li>Trained and evaluated diffusion and consistency policies on multi-GPU SLURM clusters,
+exploring tactile conditioning via Hiera calibration-model feature hooks, direct gel RGB /
+image-diff inputs, and pretrained tactile encoders (Sparsh, T<sup>3</sup>).</li>
 </ul>"""),
     ],
 },
@@ -193,9 +218,9 @@ humanoid platforms.</li>
 {
     "slug": "robot-learning-intern",
     "title": "Bimanual Manipulation Data Quality and Policy Evaluation",
-    "short": "Designed 50+ long-horizon bimanual tasks, trained Pi0 / diffusion policy / ACT "
-             "models on them, and built the calibration tooling that kept setups aligned "
-             "across offices.",
+    "short": "Designed 50+ long-horizon bimanual tasks, built a Dockerized multi-camera "
+             "Kalibr calibration pipeline, trained Pi0 / diffusion / ACT policies across "
+             "bimanual, dexterous hand, and humanoid setups.",
     "period": "Summer 2025",
     "org": "Stealth robotics AI startup",
     "tags": ["VLA models", "Diffusion policy", "ACT", "Calibration", "ROS2"],
@@ -203,33 +228,47 @@ humanoid platforms.</li>
     "images": [],
     "links": {},
     "sections": [
-        ("Bimanual tabletop data quality", """
+        ("Bimanual tabletop data quality &amp; VLA evaluation", """
 <ul>
-<li>Designed 50+ real-world long-horizon bimanual tabletop tasks spanning a range of objects
-and skill modalities.</li>
-<li>Implemented a wrapper for training diffusion policy and ACT inside the company's training framework.</li>
-<li>Integrated new robot arm setups into the policy training framework.</li>
-<li>Trained and evaluated Pi0 generalist, diffusion policy, and ACT models on long-horizon
-tabletop tasks &mdash; using both on-site data and data from a similar setup in Vietnam, to
-verify data quality across collection sites.</li>
-<li>Analyzed operator teleoperation behavior and wrote up best practices for policy
-performance and generalization.</li>
+<li>Designed 50+ real-world long-horizon bimanual tabletop tasks spanning diverse objects and
+skill modalities.</li>
+<li>Implemented training wrappers for diffusion policy and ACT inside the internal policy
+framework, and integrated new arm hardware (including URDF joint-direction verification and
+joint-mask alignment).</li>
+<li>Trained and evaluated Pi0, Pi0-FAST, diffusion policy, and ACT models across on-site and
+remote collection-site datasets to quantify how data quality affects policy performance;
+diagnosed a Pi0-FAST constant-horizon bug to premature EOS token decoding.</li>
+<li>Analyzed operator teleoperation behavior and documented best practices for policy
+generalization.</li>
+</ul>"""),
+        ("Dockerized multi-camera calibration pipeline", """
+<ul>
+<li>Built a single-container Docker pipeline converting raw 3-camera RealSense D405 MCAP
+recordings into ROS bags and running Kalibr (<code>pinhole-radtan</code>, 3&times;3 AprilGrid)
+to solve cross-camera extrinsics with sub-pixel reprojection accuracy (0.25&ndash;0.65&nbsp;px).</li>
+<li>Added automated validation comparing calibrated extrinsics against a master reference chain
+(0.1&deg; rotation and 0.5&nbsp;mm translation thresholds) to gate station readiness across
+office locations.</li>
 </ul>"""),
         ("Inspire Hand + PiPER arm (DexUMI)", """
 <ul>
-<li>Collected teleoperation data with DexUMI hardware using a GELLO-style design for an
-Inspire hand on a PiPER arm &mdash; 13 DOF, tabletop tasks.</li>
-<li>Trained diffusion and ACT policies on that data and validated them on the real robot.</li>
+<li>Collected 13-DOF (7-DOF PiPER arm + 6-DOF Inspire hand) teleoperation datasets with a
+GELLO-style leader and dual cameras (top RealSense D405 + wrist OAK camera).</li>
+<li>Root-caused jerky initial policy rollouts to an MCAP-to-LeRobot conversion bug producing
+step-wise action distributions; iterated data collection (151-episode broad vs. 50-episode
+clean-grasp datasets) where ACT achieved the strongest real-robot performance.</li>
+<li>Worked within the async client&ndash;server inference stack: 30&nbsp;Hz camera capture,
+8&nbsp;Hz WebSocket/msgpack GPU inference into an action-chunk buffer, and 60&nbsp;Hz ZMQ
+robot control.</li>
 </ul>"""),
-        ("Bimanual calibration pipeline", """
+        ("Unitree G1 humanoid &amp; LiDAR odometry", """
 <ul>
-<li>Built an automated calibration pipeline for bimanual tabletop alignment across office locations.</li>
-<li>Integrated a ROS-driven Kalibr AprilTag tool with custom Python visualization for
-multi-camera bimanual calibration.</li>
-<li>Packaged it in a Docker container so it runs anywhere.</li>
+<li>Designed an imitation learning data pipeline combining 29-DOF whole-body teleoperation
+(via WBC) with wearable exoskeleton demonstrations (14-DOF upper body + 4-DOF ARKit mapped to
+29-DOF) for ACT baseline training.</li>
+<li>Deployed Livox MID-360 + FAST-LIO2 on ROS2 and built a ROS2 &rarr; WebSocket bridge
+streaming real-time <code>/Odometry</code> pose and velocity for humanoid policy deployment.</li>
 </ul>"""),
-        ("Unitree G1 LiDAR setup", "<ul><li>Built a ROS2 &rarr; WebSocket bridge streaming Unitree G1 "
-                                   "humanoid position and velocity via FAST-LIO2 for policy deployment.</li></ul>"),
     ],
 },
 {

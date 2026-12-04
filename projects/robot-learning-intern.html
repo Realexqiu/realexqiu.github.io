@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bimanual Manipulation Data Quality and Policy Evaluation — Alex Qiu</title>
-<meta name="description" content="Designed 50+ long-horizon bimanual tasks, trained Pi0 / diffusion policy / ACT models on them, and built the calibration tooling that kept setups aligned across offices.">
+<meta name="description" content="Designed 50+ long-horizon bimanual tasks, built a Dockerized multi-camera Kalibr calibration pipeline, trained Pi0 / diffusion / ACT policies across bimanual, dexterous hand, and humanoid setups.">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -29,33 +29,47 @@
 </div>
 
 <div class="proj-body">
-<h2>Bimanual tabletop data quality</h2>
+<h2>Bimanual tabletop data quality &amp; VLA evaluation</h2>
 <ul>
-<li>Designed 50+ real-world long-horizon bimanual tabletop tasks spanning a range of objects
-and skill modalities.</li>
-<li>Implemented a wrapper for training diffusion policy and ACT inside the company's training framework.</li>
-<li>Integrated new robot arm setups into the policy training framework.</li>
-<li>Trained and evaluated Pi0 generalist, diffusion policy, and ACT models on long-horizon
-tabletop tasks &mdash; using both on-site data and data from a similar setup in Vietnam, to
-verify data quality across collection sites.</li>
-<li>Analyzed operator teleoperation behavior and wrote up best practices for policy
-performance and generalization.</li>
+<li>Designed 50+ real-world long-horizon bimanual tabletop tasks spanning diverse objects and
+skill modalities.</li>
+<li>Implemented training wrappers for diffusion policy and ACT inside the internal policy
+framework, and integrated new arm hardware (including URDF joint-direction verification and
+joint-mask alignment).</li>
+<li>Trained and evaluated Pi0, Pi0-FAST, diffusion policy, and ACT models across on-site and
+remote collection-site datasets to quantify how data quality affects policy performance;
+diagnosed a Pi0-FAST constant-horizon bug to premature EOS token decoding.</li>
+<li>Analyzed operator teleoperation behavior and documented best practices for policy
+generalization.</li>
+</ul>
+<h2>Dockerized multi-camera calibration pipeline</h2>
+<ul>
+<li>Built a single-container Docker pipeline converting raw 3-camera RealSense D405 MCAP
+recordings into ROS bags and running Kalibr (<code>pinhole-radtan</code>, 3&times;3 AprilGrid)
+to solve cross-camera extrinsics with sub-pixel reprojection accuracy (0.25&ndash;0.65&nbsp;px).</li>
+<li>Added automated validation comparing calibrated extrinsics against a master reference chain
+(0.1&deg; rotation and 0.5&nbsp;mm translation thresholds) to gate station readiness across
+office locations.</li>
 </ul>
 <h2>Inspire Hand + PiPER arm (DexUMI)</h2>
 <ul>
-<li>Collected teleoperation data with DexUMI hardware using a GELLO-style design for an
-Inspire hand on a PiPER arm &mdash; 13 DOF, tabletop tasks.</li>
-<li>Trained diffusion and ACT policies on that data and validated them on the real robot.</li>
+<li>Collected 13-DOF (7-DOF PiPER arm + 6-DOF Inspire hand) teleoperation datasets with a
+GELLO-style leader and dual cameras (top RealSense D405 + wrist OAK camera).</li>
+<li>Root-caused jerky initial policy rollouts to an MCAP-to-LeRobot conversion bug producing
+step-wise action distributions; iterated data collection (151-episode broad vs. 50-episode
+clean-grasp datasets) where ACT achieved the strongest real-robot performance.</li>
+<li>Worked within the async client&ndash;server inference stack: 30&nbsp;Hz camera capture,
+8&nbsp;Hz WebSocket/msgpack GPU inference into an action-chunk buffer, and 60&nbsp;Hz ZMQ
+robot control.</li>
 </ul>
-<h2>Bimanual calibration pipeline</h2>
+<h2>Unitree G1 humanoid &amp; LiDAR odometry</h2>
 <ul>
-<li>Built an automated calibration pipeline for bimanual tabletop alignment across office locations.</li>
-<li>Integrated a ROS-driven Kalibr AprilTag tool with custom Python visualization for
-multi-camera bimanual calibration.</li>
-<li>Packaged it in a Docker container so it runs anywhere.</li>
+<li>Designed an imitation learning data pipeline combining 29-DOF whole-body teleoperation
+(via WBC) with wearable exoskeleton demonstrations (14-DOF upper body + 4-DOF ARKit mapped to
+29-DOF) for ACT baseline training.</li>
+<li>Deployed Livox MID-360 + FAST-LIO2 on ROS2 and built a ROS2 &rarr; WebSocket bridge
+streaming real-time <code>/Odometry</code> pose and velocity for humanoid policy deployment.</li>
 </ul>
-<h2>Unitree G1 LiDAR setup</h2>
-<ul><li>Built a ROS2 &rarr; WebSocket bridge streaming Unitree G1 humanoid position and velocity via FAST-LIO2 for policy deployment.</li></ul>
 
 </div>
 

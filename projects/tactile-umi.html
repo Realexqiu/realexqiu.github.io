@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tactile UMI: In-the-Wild Demonstration Collection with Dense Tactile Fields — Alex Qiu</title>
-<meta name="description" content="A custom UMI-style handheld rig with DenseTact optical tactile sensors, and imitation policies conditioned on calibrated per-pixel force fields.">
+<meta name="description" content="A custom UMI-style handheld rig with DenseTact optical tactile sensors, an iPhone LiDAR/ARKit streaming app, and imitation policies conditioned on dense tactile fields.">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -24,19 +24,42 @@
 <div class="proj-head">
   <h1>Tactile UMI: In-the-Wild Demonstration Collection with Dense Tactile Fields</h1>
   <p class="meta">Stanford ARMLab &middot; 2025 – 2026</p>
-  <div class="tags"><span class="tag">Tactile sensing</span><span class="tag">Imitation learning</span><span class="tag">Data collection</span></div>
-  
+  <div class="tags"><span class="tag">Tactile sensing</span><span class="tag">Imitation learning</span><span class="tag">Data collection</span><span class="tag">Hardware design</span></div>
+  <div class="linkrow"><a href="https://github.com/Realexqiu/arm_umi">iPhone App (GitHub)</a></div>
 </div>
 
 <div class="proj-body">
 <h2>Goal</h2>
-<p>Most in-the-wild demonstration data is vision-only. This project asks what changes when you can also record what the hand <em>feels</em> &mdash; and whether dense tactile fields make imitation policies more robust on contact-rich tasks.</p>
-<h2>What I built</h2>
+<p>Most in-the-wild demonstration data is vision-only. This project asks what changes when you can also record what the hand <em>feels</em> &mdash; and whether high-resolution dense tactile stress fields (as opposed to net-force sensors) make imitation policies more robust on contact-rich manipulation tasks.</p>
+<h2>Hardware design (V1 &rarr; V1.5)</h2>
 <ul>
-<li>A custom <a href="https://umi-gripper.github.io/">UMI</a>-based data collection system
-integrating DenseTact optical tactile sensors, for collecting demonstrations outside the lab.</li>
-<li>Trained and evaluated imitation learning policies conditioned on calibrated dense tactile
-fields &mdash; raw gel images plus per-pixel displacement, normal force, and shear stress.</li>
+<li>Adapted the <a href="https://umi-gripper.github.io/">UMI</a>-FT handheld architecture to
+integrate <strong>DenseTact</strong> optical tactile sensors and <strong>xArm gripper kinematics</strong>
+instead of a parallel-jaw linkage.</li>
+<li>Iterated from V1 to V1.5 to solve tipping stability, bearing clamping friction, and
+embodiment-transfer reachability &mdash; lowering and angling the DenseTact finger mounts so
+grasp geometry transfers cleanly to the real xArm and only the tactile sensors appear in frame.</li>
+<li>Designed a custom 1&times; iPhone mount (required for ARKit compatibility) and aligned the
+CAD geometry so the xArm wrist camera view matches the handheld DT-UMI viewpoint.</li>
+<li>Tracked gripper width via OpenCV using printed <code>4&times;4_50</code> ArUco tags
+(~15.7&nbsp;mm with white borders) mounted on the fingers.</li>
+</ul>
+<h2>Software &amp; data collection pipeline</h2>
+<ul>
+<li>Built <a href="https://github.com/Realexqiu/arm_umi"><code>arm_umi</code></a>, a custom
+Xcode iPhone app streaming main RGB, LiDAR depth, ARKit pose, and synchronized timestamps
+directly to a Linux workstation for both data collection and inference, with locked constant
+focal length to prevent autofocus from disrupting ArUco tracking.</li>
+<li>Built a live <code>viser</code> visualization tool for real-time demonstration monitoring
+and exported a custom DT-UMI URDF from Onshape STL assemblies.</li>
+</ul>
+<h2>Tasks &amp; tactile policy learning</h2>
+<ul>
+<li>Targeted tactile-rich manipulation benchmarks: opening push-and-twist medicine bottles,
+shape sorting, Lego stacking, whiteboard erasing, and USB insertion.</li>
+<li>Trained and evaluated diffusion and consistency policies on multi-GPU SLURM clusters,
+exploring tactile conditioning via Hiera calibration-model feature hooks, direct gel RGB /
+image-diff inputs, and pretrained tactile encoders (Sparsh, T<sup>3</sup>).</li>
 </ul>
 
 </div>
