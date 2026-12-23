@@ -10,6 +10,7 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 def page(title, body, depth=0, desc=""):
     """Wrap body content in the shared shell. depth=1 for files in projects/."""
     up = "../" * depth
+    brand = f'<a class="home" href="{up}index.html">{SITE["name"]}</a>' if depth > 0 else '<span></span>'
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -22,7 +23,7 @@ def page(title, body, depth=0, desc=""):
 <body>
 <header class="site-head">
   <div class="wrap">
-    <a class="home" href="{up}index.html">{SITE['name']}</a>
+    {brand}
     <nav>
       <a href="{up}index.html#work">Work</a>
       <a href="{up}index.html#publications">Publications</a>
