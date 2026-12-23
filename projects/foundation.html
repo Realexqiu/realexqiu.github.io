@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VLA Policies for Full-Size Humanoid Loco-Manipulation — Alex Qiu</title>
+<meta name="description" content="Trained and deployed Vision-Language-Action policies on full-size humanoid robots for real-world industrial manipulation and autonomous navigation-to-manipulation workflows.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="home" href="../index.html">Alex Qiu</a>
+    <nav>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#about">About</a>
+      <a href="../cv.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<a class="back" href="../index.html">&larr; All work</a>
+<div class="proj-head">
+  <h1>VLA Policies for Full-Size Humanoid Loco-Manipulation</h1>
+  <p class="meta">Foundation &middot; Jul 2026 – Present</p>
+  <div class="tags"><span class="tag">Humanoids</span><span class="tag">VLA models</span><span class="tag">Loco-manipulation</span><span class="tag">Edge inference</span></div>
+  <div class="linkrow"><a href="https://foundation.bot/">Foundation</a><a href="https://www.youtube.com/watch?v=XBhmupXELX0">Release Video (YouTube)</a></div>
+</div>
+<div class="bento">
+<figure class="bento-card span-6">
+  <div class="bento-media ratio-16x9">
+    <button type="button" class="yt-facade" data-embed="https://www.youtube-nocookie.com/embed/XBhmupXELX0?autoplay=1&amp;rel=0&amp;start=68&amp;end=75" aria-label="Play MRE Pick-and-Place (1:08–1:15)">
+      <img src="../assets/img/foundation-clip-1.jpg" alt="Phantom MK1 grasping and placing an MRE pouch into a field crate on the workstation." loading="lazy">
+      <span class="yt-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>
+    </button>
+  </div>
+  <figcaption><span class="bento-label">MRE Pick-and-Place (1:08–1:15)</span>Phantom MK1 grasping and placing an MRE pouch into a field crate on the workstation.</figcaption>
+</figure>
+<figure class="bento-card span-6">
+  <div class="bento-media ratio-16x9">
+    <button type="button" class="yt-facade" data-embed="https://www.youtube-nocookie.com/embed/XBhmupXELX0?autoplay=1&amp;rel=0&amp;start=118&amp;end=130" aria-label="Play Ego MRE Packing &amp;amp; Crate Manipulation (1:58–2:10)">
+      <img src="../assets/img/foundation-clip-2.jpg" alt="Live Cortex VLA policies on Phantom MK1: egocentric MRE pick-and-place followed by autonomous field crate manipulation." loading="lazy">
+      <span class="yt-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>
+    </button>
+  </div>
+  <figcaption><span class="bento-label">Ego MRE Packing &amp; Crate Manipulation (1:58–2:10)</span>Live Cortex VLA policies on Phantom MK1: egocentric MRE pick-and-place followed by autonomous field crate manipulation.</figcaption>
+</figure>
+</div>
+<script>
+document.querySelectorAll('.yt-facade').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = btn.dataset.embed;
+    f.title = btn.getAttribute('aria-label') || 'Video';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.allowFullscreen = true;
+    btn.replaceWith(f);
+  });
+});
+</script>
+
+<div class="proj-body">
+<h2>Overview</h2>
+<ul>
+<li>Trained and deployed Vision-Language-Action (VLA) policies on full-size humanoid robots for
+real-world industrial manipulation and loco-manipulation tasks.</li>
+<li>Integrated autonomous navigation and workstation alignment with VLA policies, enabling
+humanoid robots to autonomously transition from locomotion to manipulation.</li>
+<li>Owned the end-to-end robot learning pipeline, from teleoperated data collection and VLA
+fine-tuning to real-time edge inference and on-robot evaluation.</li>
+</ul>
+
+</div>
+
+</main>
+<footer class="site-foot wrap">
+  <span>&copy; 2026 Alex Qiu</span>
+  <span><a href="mailto:aqiu218@gmail.com">aqiu218@gmail.com</a></span>
+</footer>
+</body>
+</html>

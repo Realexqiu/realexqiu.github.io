@@ -5,18 +5,10 @@
 
 SITE = {
     "name": "Alex Qiu",
-    "tagline": "Robotics researcher working on dexterous manipulation, "
-               "tactile sensing, and robot learning.",
-    "bio": """
-I build robots that handle delicate things. My research spans visuo-tactile
-imitation learning, 3D Gaussian Splatting for inspection, and the mechanical
-design of soft grippers for agricultural harvesting.
-
-I recently finished my M.S. in Mechanical Engineering at Stanford, where I
-worked in the <a href="https://arm.stanford.edu/">ARMLab</a> with Prof. Monroe
-Kennedy III. Before that I was at Georgia Tech, designing fruit-harvesting
-grippers at GTRI.
-""",
+    "photo": "headshot.jpg",
+    "tagline": "Robotics and machine learning engineer working on robot learning, "
+               "manipulation, and embodied AI.",
+    "bio": "",
     "email": "aqiu218@gmail.com",
     "links": {
         "Google Scholar": "https://scholar.google.com/citations?user=Ijl_FzoAAAAJ&hl=en",
@@ -34,11 +26,13 @@ EDUCATION = [
 ]
 
 EXPERIENCE = [
+    {"role": "Member of Technical Staff", "org": "Foundation",
+     "period": "Jul 2026 – Present", "where": "San Francisco, CA"},
     {"role": "Robot Software Intern", "org": "Proception AI",
      "period": "Mar – Jun 2026", "where": "Palo Alto, CA"},
     {"role": "Robotics MS Researcher", "org": "Stanford ARMLab",
      "period": "Sep 2024 – Jun 2026", "where": "Stanford, CA"},
-    {"role": "Robot Learning Intern", "org": "Stealth robotics AI startup",
+    {"role": "Robot Learning Intern", "org": "WorldEngine AI",
      "period": "Jun – Sep 2025", "where": "Santa Clara, CA"},
     {"role": "Course Assistant, ME 314 Robotic Dexterity", "org": "Stanford University",
      "period": "Apr – Jun 2025", "where": "Stanford, CA"},
@@ -102,6 +96,58 @@ SKILLS = [
 
 PROJECTS = [
 {
+    "slug": "foundation",
+    "title": "VLA Policies for Full-Size Humanoid Loco-Manipulation",
+    "short": "Trained and deployed Vision-Language-Action policies on full-size humanoid robots "
+             "for real-world industrial manipulation and autonomous navigation-to-manipulation workflows.",
+    "period": "Jul 2026 – Present",
+    "org": "Foundation",
+    "tags": ["Humanoids", "VLA models", "Loco-manipulation", "Edge inference"],
+    "featured": True,
+    "thumb": "foundation-logo.png",
+    "thumb_logo": True,
+    "images": [],
+    "bento": [
+        {
+            "type": "youtube",
+            "src": "XBhmupXELX0",
+            "start": 68,
+            "end": 75,
+            "poster": "foundation-clip-1.jpg",
+            "span": "span-6",
+            "media_class": "ratio-16x9",
+            "label": "MRE Pick-and-Place (1:08–1:15)",
+            "caption": "Phantom MK1 grasping and placing an MRE pouch into a field crate on the workstation.",
+        },
+        {
+            "type": "youtube",
+            "src": "XBhmupXELX0",
+            "start": 118,
+            "end": 130,
+            "poster": "foundation-clip-2.jpg",
+            "span": "span-6",
+            "media_class": "ratio-16x9",
+            "label": "Ego MRE Packing &amp; Crate Manipulation (1:58–2:10)",
+            "caption": "Live Cortex VLA policies on Phantom MK1: egocentric MRE pick-and-place followed by autonomous field crate manipulation.",
+        },
+    ],
+    "links": {
+        "Foundation": "https://foundation.bot/",
+        "Release Video (YouTube)": "https://www.youtube.com/watch?v=XBhmupXELX0",
+    },
+    "sections": [
+        ("Overview", """
+<ul>
+<li>Trained and deployed Vision-Language-Action (VLA) policies on full-size humanoid robots for
+real-world industrial manipulation and loco-manipulation tasks.</li>
+<li>Integrated autonomous navigation and workstation alignment with VLA policies, enabling
+humanoid robots to autonomously transition from locomotion to manipulation.</li>
+<li>Owned the end-to-end robot learning pipeline, from teleoperated data collection and VLA
+fine-tuning to real-time edge inference and on-robot evaluation.</li>
+</ul>"""),
+    ],
+},
+{
     "slug": "dexfruit",
     "title": "DexFruit: Dexterous Manipulation and Gaussian Splatting Inspection of Fruit",
     "short": "A visuo-tactile diffusion policy for handling soft fruit, paired with "
@@ -154,8 +200,43 @@ strawberry and bruise detection directly into the splatting pipeline.</p>
     "org": "Stanford ARMLab",
     "tags": ["Tactile sensing", "Imitation learning", "Data collection", "Hardware design"],
     "featured": True,
+    "thumb": "tactile-umi-cad.jpg",
     "images": [],
-    "links": {"iPhone App (GitHub)": "https://github.com/Realexqiu/arm_umi"},
+    "bento": [
+        {
+            "type": "video",
+            "src": "tactile-umi-data-collection.mp4",
+            "span": "span-6",
+            "media_class": "ratio-16x9",
+            "label": "Data Collection",
+            "caption": "Synchronized iPhone RGB/pose stream, ArUco gripper tracking, and live DenseTact optical tactile feeds.",
+        },
+        {
+            "type": "video",
+            "src": "tactile-umi-lego-baseline.mp4",
+            "span": "span-6",
+            "media_class": "ratio-16x9",
+            "label": "Real-Robot Rollout",
+            "caption": "xArm Lego pick-and-place baseline rollout using the DT-UMI embodiment.",
+        },
+        {
+            "type": "image",
+            "src": "tactile-umi-cad.jpg",
+            "span": "span-7",
+            "media_class": "tall cad-bg",
+            "label": "CAD Assembly (V1.5)",
+            "caption": "Onshape assembly: geared parallel-jaw linkage, angled DenseTact mounts, ArUco tag plates, and 1&times; iPhone mount.",
+        },
+        {
+            "type": "video",
+            "src": "tactile-umi-gripper-actuation.mp4",
+            "span": "span-5",
+            "media_class": "tall",
+            "label": "Hardware Actuation",
+            "caption": "Geared parallel-jaw linkage and compliant DenseTact gel domes opening and closing.",
+        },
+    ],
+    "links": {},
     "sections": [
         ("Goal", "<p>Most in-the-wild demonstration data is vision-only. This project asks what "
                  "changes when you can also record what the hand <em>feels</em> &mdash; and whether "
@@ -176,10 +257,9 @@ CAD geometry so the xArm wrist camera view matches the handheld DT-UMI viewpoint
 </ul>"""),
         ("Software &amp; data collection pipeline", """
 <ul>
-<li>Built <a href="https://github.com/Realexqiu/arm_umi"><code>arm_umi</code></a>, a custom
-Xcode iPhone app streaming main RGB, LiDAR depth, ARKit pose, and synchronized timestamps
-directly to a Linux workstation for both data collection and inference, with locked constant
-focal length to prevent autofocus from disrupting ArUco tracking.</li>
+<li>Built a custom Xcode iPhone app streaming main RGB, LiDAR depth, ARKit pose, and synchronized
+timestamps directly to a Linux workstation for both data collection and inference, with locked
+constant focal length to prevent autofocus from disrupting ArUco tracking.</li>
 <li>Built a live <code>viser</code> visualization tool for real-time demonstration monitoring
 and exported a custom DT-UMI URDF from Onshape STL assemblies.</li>
 </ul>"""),
@@ -202,8 +282,28 @@ image-diff inputs, and pretrained tactile encoders (Sparsh, T<sup>3</sup>).</li>
     "org": "Proception AI",
     "tags": ["Humanoids", "Imitation learning", "VR teleoperation"],
     "featured": True,
+    "thumb": "proception-icon.svg",
+    "thumb_logo": True,
     "images": [],
-    "links": {},
+    "bento": [
+        {
+            "type": "video",
+            "src": "proception-autonomous-egg.mp4",
+            "span": "span-6",
+            "media_class": "ratio-16x9",
+            "label": "Autonomous Rollout",
+            "caption": "Autonomous raw egg transfer with five-fingered humanoid hands (real-time, 16&times; repeated transfers, and raw egg verification).",
+        },
+        {
+            "type": "video",
+            "src": "proception-bimanual-eggs.mp4",
+            "span": "span-6",
+            "media_class": "ratio-16x9",
+            "label": "Bimanual Transfer",
+            "caption": "Bimanual six-egg tray-to-tray transfer using five-fingered dexterous robotic hands.",
+        },
+    ],
+    "links": {"Proception AI": "https://www.proception.ai/"},
     "sections": [
         ("Overview", """
 <ul>
@@ -222,11 +322,13 @@ humanoid platforms.</li>
              "Kalibr calibration pipeline, trained Pi0 / diffusion / ACT policies across "
              "bimanual, dexterous hand, and humanoid setups.",
     "period": "Summer 2025",
-    "org": "Stealth robotics AI startup",
+    "org": "WorldEngine AI",
     "tags": ["VLA models", "Diffusion policy", "ACT", "Calibration", "ROS2"],
     "featured": True,
+    "thumb": "worldengine-logo.svg",
+    "thumb_logo": True,
     "images": [],
-    "links": {},
+    "links": {"WorldEngine AI": "https://www.linkedin.com/company/worldengineai/"},
     "sections": [
         ("Bimanual tabletop data quality &amp; VLA evaluation", """
 <ul>

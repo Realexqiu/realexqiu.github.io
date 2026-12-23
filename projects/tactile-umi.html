@@ -25,7 +25,41 @@
   <h1>Tactile UMI: In-the-Wild Demonstration Collection with Dense Tactile Fields</h1>
   <p class="meta">Stanford ARMLab &middot; 2025 – 2026</p>
   <div class="tags"><span class="tag">Tactile sensing</span><span class="tag">Imitation learning</span><span class="tag">Data collection</span><span class="tag">Hardware design</span></div>
-  <div class="linkrow"><a href="https://github.com/Realexqiu/arm_umi">iPhone App (GitHub)</a></div>
+  
+</div>
+<div class="bento">
+<figure class="bento-card span-6">
+  <div class="bento-media ratio-16x9">
+    <video controls playsinline preload="metadata">
+      <source src="../assets/video/tactile-umi-data-collection.mp4" type="video/mp4">
+    </video>
+  </div>
+  <figcaption><span class="bento-label">Data Collection</span>Synchronized iPhone RGB/pose stream, ArUco gripper tracking, and live DenseTact optical tactile feeds.</figcaption>
+</figure>
+<figure class="bento-card span-6">
+  <div class="bento-media ratio-16x9">
+    <video controls playsinline preload="metadata">
+      <source src="../assets/video/tactile-umi-lego-baseline.mp4" type="video/mp4">
+    </video>
+  </div>
+  <figcaption><span class="bento-label">Real-Robot Rollout</span>xArm Lego pick-and-place baseline rollout using the DT-UMI embodiment.</figcaption>
+</figure>
+<figure class="bento-card span-7">
+  <div class="bento-media tall cad-bg">
+    <a href="../assets/img/tactile-umi-cad.jpg" target="_blank" rel="noopener">
+      <img src="../assets/img/tactile-umi-cad.jpg" alt="Onshape assembly: geared parallel-jaw linkage, angled DenseTact mounts, ArUco tag plates, and 1&amp;times; iPhone mount." loading="lazy">
+    </a>
+  </div>
+  <figcaption><span class="bento-label">CAD Assembly (V1.5)</span>Onshape assembly: geared parallel-jaw linkage, angled DenseTact mounts, ArUco tag plates, and 1&times; iPhone mount.</figcaption>
+</figure>
+<figure class="bento-card span-5">
+  <div class="bento-media tall">
+    <video controls playsinline preload="metadata">
+      <source src="../assets/video/tactile-umi-gripper-actuation.mp4" type="video/mp4">
+    </video>
+  </div>
+  <figcaption><span class="bento-label">Hardware Actuation</span>Geared parallel-jaw linkage and compliant DenseTact gel domes opening and closing.</figcaption>
+</figure>
 </div>
 
 <div class="proj-body">
@@ -46,10 +80,9 @@ CAD geometry so the xArm wrist camera view matches the handheld DT-UMI viewpoint
 </ul>
 <h2>Software &amp; data collection pipeline</h2>
 <ul>
-<li>Built <a href="https://github.com/Realexqiu/arm_umi"><code>arm_umi</code></a>, a custom
-Xcode iPhone app streaming main RGB, LiDAR depth, ARKit pose, and synchronized timestamps
-directly to a Linux workstation for both data collection and inference, with locked constant
-focal length to prevent autofocus from disrupting ArUco tracking.</li>
+<li>Built a custom Xcode iPhone app streaming main RGB, LiDAR depth, ARKit pose, and synchronized
+timestamps directly to a Linux workstation for both data collection and inference, with locked
+constant focal length to prevent autofocus from disrupting ArUco tracking.</li>
 <li>Built a live <code>viser</code> visualization tool for real-time demonstration monitoring
 and exported a custom DT-UMI URDF from Onshape STL assemblies.</li>
 </ul>

@@ -55,15 +55,17 @@ def build_index():
 
     cards = []
     for p in featured:
-        if p["images"]:
-            thumb = f'<div class="thumb"><img src="assets/img/{p["images"][0][0]}" alt="" loading="lazy"></div>'
+        thumb_src = p.get("thumb") or (p["images"][0][0] if p["images"] else None)
+        if thumb_src:
+            tcls = "thumb logo" if p.get("thumb_logo") else "thumb"
+            thumb = f'<div class="{tcls}"><img src="assets/img/{thumb_src}" alt="" loading="lazy"></div>'
         else:
             thumb = f'<div class="thumb ph"><span>{p["org"]}</span></div>'
         cards.append(f"""<a class="card" href="projects/{p['slug']}.html">
   {thumb}
   <div class="body">
+    <div class="card-top"><span class="org">{p['org']}</span><span class="period">{p['period']}</span></div>
     <h3>{p['title']}</h3>
-    <div class="meta">{p['org']} &middot; {p['period']}</div>
     <p>{p['short']}</p>
     {tags_html(p.get('tags', [])[:3])}
   </div>
@@ -106,15 +108,25 @@ def build_index():
 
     links = "".join(f'<a href="{u}">{n}</a>' for n, u in SITE["links"].items())
 
+    photo = f'<img class="hero-photo" src="assets/img/{SITE["photo"]}" alt="{html.escape(SITE["name"])}">' if SITE.get("photo") else ""
+    bio_html = (
+        '<div class="bio">'
+        + ''.join('<p>' + s.strip() + '</p>' for s in SITE['bio'].strip().split('\n\n'))
+        + '</div>'
+    ) if SITE.get("bio", "").strip() else ""
+
     body = f"""<div class="hero">
-  <h1>{SITE['name']}</h1>
-  <p class="tagline">{SITE['tagline']}</p>
-  <div class="bio">{''.join('<p>' + s.strip() + '</p>' for s in SITE['bio'].strip().split(chr(10)+chr(10)))}</div>
-  <div class="linkrow">
-    <a class="primary" href="cv.pdf">Curriculum Vitae (PDF)</a>
-    <a href="mailto:{SITE['email']}">Email</a>
-    {links}
+  <div class="hero-text">
+    <h1>{SITE['name']}</h1>
+    <p class="tagline">{SITE['tagline']}</p>
+    {bio_html}
+    <div class="linkrow">
+      <a class="primary" href="cv.pdf">Curriculum Vitae (PDF)</a>
+      <a href="mailto:{SITE['email']}">Email</a>
+      {links}
+    </div>
   </div>
+  {photo}
 </div>
 
 <section id="work">
@@ -161,6 +173,60 @@ def build_project(p):
   <figcaption>{cap}</figcaption>
 </figure>""" for src, cap in p["images"])
 
+    bento = ""
+    if p.get("bento"):
+        cards = []
+        for item in p["bento"]:
+            kind = item["type"]
+            span = item.get("span", "span-6")
+            media_cls = item.get("media_class", "ratio-16x9")
+            label = f'<span class="bento-label">{item["label"]}</span>' if item.get("label") else ""
+            cap = item["caption"]
+            if kind == "video":
+                inner = f"""<video controls playsinline preload="metadata">
+      <source src="../assets/video/{item['src']}" type="video/mp4">
+    </video>"""
+            elif kind == "youtube":
+                params = ["rel=0"]
+                if item.get("start") is not None:
+                    params.append(f"start={item['start']}")
+                if item.get("end") is not None:
+                    params.append(f"end={item['end']}")
+                if item.get("poster"):
+                    embed_url = f"https://www.youtube-nocookie.com/embed/{item['src']}?autoplay=1&amp;" + "&amp;".join(params)
+                    inner = f"""<button type="button" class="yt-facade" data-embed="{embed_url}" aria-label="Play {html.escape(item.get('label', cap))}">
+      <img src="../assets/img/{item['poster']}" alt="{html.escape(cap)}" loading="lazy">
+      <span class="yt-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>
+    </button>"""
+                else:
+                    q = "?" + "&".join(params)
+                    inner = f"""<iframe src="https://www.youtube-nocookie.com/embed/{item['src']}{q}" title="{html.escape(cap)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>"""
+            else:
+                inner = f"""<a href="../assets/img/{item['src']}" target="_blank" rel="noopener">
+      <img src="../assets/img/{item['src']}" alt="{html.escape(cap)}" loading="lazy">
+    </a>"""
+            cards.append(f"""<figure class="bento-card {span}">
+  <div class="bento-media {media_cls}">
+    {inner}
+  </div>
+  <figcaption>{label}{cap}</figcaption>
+</figure>""")
+        bento = f'<div class="bento">\n' + "\n".join(cards) + "\n</div>"
+        if any(item.get("type") == "youtube" and item.get("poster") for item in p["bento"]):
+            bento += """
+<script>
+document.querySelectorAll('.yt-facade').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = btn.dataset.embed;
+    f.title = btn.getAttribute('aria-label') || 'Video';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.allowFullscreen = true;
+    btn.replaceWith(f);
+  });
+});
+</script>"""
+
     links = ""
     if p.get("links"):
         links = '<div class="linkrow">' + "".join(
@@ -175,6 +241,7 @@ def build_project(p):
   {tags_html(p.get('tags', []))}
   {links}
 </div>
+{bento}
 {figs}
 <div class="proj-body">
 {secs}
