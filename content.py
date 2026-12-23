@@ -156,6 +156,8 @@ fine-tuning to real-time edge inference and on-robot evaluation.</li>
     "org": "Stanford ARMLab",
     "tags": ["Imitation learning", "Tactile sensing", "3D Gaussian Splatting", "RA-L 2025"],
     "featured": True,
+    "thumb_contain": True,
+    "thumb_bg": "#000000",
     "images": [("dexfruit-1.jpg", "Fruit manipulation with tactile feedback, and bruise "
                                   "detection rendered in 3D Gaussian Splatting.")],
     "links": {"Project site": "https://dex-fruit.github.io/",
@@ -201,6 +203,8 @@ strawberry and bruise detection directly into the splatting pipeline.</p>
     "tags": ["Tactile sensing", "Imitation learning", "Data collection", "Hardware design"],
     "featured": True,
     "thumb": "tactile-umi-cad.jpg",
+    "thumb_contain": True,
+    "thumb_bg": "#2b2b2b",
     "images": [],
     "bento": [
         {
@@ -461,6 +465,8 @@ thresholds across conditions.</li>
     "org": "Georgia Tech Research Institute",
     "tags": ["Soft robotics", "Injection molding", "CAD", "ICRA 2023"],
     "featured": True,
+    "thumb_contain": True,
+    "thumb_bg": "#ffffff",
     "images": [("tendon-gripper-1.jpg", "CAD design of the gripper."),
                ("tendon-gripper-2.jpg", "Fabricated gripper with a real blackberry.")],
     "links": {"Paper": "https://ieeexplore.ieee.org/document/10160893"},

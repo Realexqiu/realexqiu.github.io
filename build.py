@@ -57,8 +57,14 @@ def build_index():
     for p in featured:
         thumb_src = p.get("thumb") or (p["images"][0][0] if p["images"] else None)
         if thumb_src:
-            tcls = "thumb logo" if p.get("thumb_logo") else "thumb"
-            thumb = f'<div class="{tcls}"><img src="assets/img/{thumb_src}" alt="" loading="lazy"></div>'
+            if p.get("thumb_logo"):
+                tcls = "thumb logo"
+            elif p.get("thumb_contain"):
+                tcls = "thumb contain"
+            else:
+                tcls = "thumb"
+            bg = f' style="background:{p["thumb_bg"]}"' if p.get("thumb_bg") else ""
+            thumb = f'<div class="{tcls}"{bg}><img src="assets/img/{thumb_src}" alt="" loading="lazy"></div>'
         else:
             thumb = f'<div class="thumb ph"><span>{p["org"]}</span></div>'
         cards.append(f"""<a class="card" href="projects/{p['slug']}.html">
